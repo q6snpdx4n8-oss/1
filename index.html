@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прием бытовой техники в ремонт</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            flex: 1;
+            min-width: 120px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            background: none;
+            font-size: 16px;
+            font-weight: 500;
+            color: #6c757d;
+        }
+
+        .tab:hover {
+            background: #e9ecef;
+            color: #495057;
+        }
+
+        .tab.active {
+            background: white;
+            color: #3498db;
+            border-bottom: 3px solid #3498db;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 30px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .photo-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .photo-preview {
+            position: relative;
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            background: #f8f9fa;
+            transition: all 0.3s;
+        }
+
+        .photo-preview img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+
+        .photo-preview .remove-photo {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            line-height: 25px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52,152,219,0.4);
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #229954;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .btn-warning {
+            background: #f39c12;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #e67e22;
+        }
+
+        .btn-info {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .btn-info:hover {
+            background: #138496;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .search-bar input,
+        .search-bar select {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+        }
+
+        .orders-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .order-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .order-card:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .order-number {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            color: white;
+            font-size: 0.9em;
+        }
+
+        .status-pending { background: #f39c12; }
+        .status-progress { background: #3498db; }
+        .status-completed { background: #27ae60; }
+
+        .order-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .order-photos {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        .order-photos img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .order-photos img:hover {
+            transform: scale(1.1);
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .masters-list {
+            display: grid;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .master-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .salary-report {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid #e0e0e0;
+        }
+
+        .salary-summary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .price-input {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .price-input input {
+            width: 120px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔧 Ремонт бытовой техники</h1>
+            <p>Прием заказов на ремонт</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('new-order')">📝 Новый заказ</button>
+            <button class="tab" onclick="switchTab('orders-list')">📋 Все заказы</button>
+            <button class="tab" onclick="switchTab('masters')">👨‍🔧 Мастера</button>
+            <button class="tab" onclick="switchTab('salary')">💰 Зарплата</button>
+        </div>
+
+        <!-- Форма нового заказа -->
+        <div id="new-order" class="tab-content active">
+            <form id="orderForm" onsubmit="submitOrder(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>👤 Клиент *</label>
+                        <input type="text" id="clientName" required placeholder="ФИО клиента">
+                    </div>
+                    <div class="form-group">
+                        <label>📱 Телефон *</label>
+                        <input type="tel" id="clientPhone" required placeholder="+7 (999) 123-45-67">
+                    </div>
+                    <div class="form-group">
+                        <label>🔌 Тип техники *</label>
+                        <select id="deviceType" required>
+                            <option value="">Выберите тип</option>
+                            <option value="Холодильник">Холодильник</option>
+                            <option value="Стиральная машина">Стиральная машина</option>
+                            <option value="Телевизор">Телевизор</option>
+                            <option value="Микроволновая печь">Микроволновая печь</option>
+                            <option value="Пылесос">Пылесос</option>
+                            <option value="Кондиционер">Кондиционер</option>
+                            <option value="Другое">Другое</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>🏷️ Бренд</label>
+                        <input type="text" id="deviceBrand" placeholder="Например: Samsung">
+                    </div>
+                    <div class="form-group">
+                        <label>📋 Модель</label>
+                        <input type="text" id="deviceModel" placeholder="Модель устройства">
+                    </div>
+                    <div class="form-group">
+                        <label>🔢 Серийный номер</label>
+                        <input type="text" id="serialNumber" placeholder="SN-123456">
+                    </div>
+                    <div class="form-group">
+                        <label>👨‍🔧 Мастер *</label>
+                        <select id="assignedMaster" required>
+                            <option value="">Выберите мастера</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>💰 Стоимость ремонта (руб.)</label>
+                        <input type="number" id="repairCost" placeholder="0" min="0" step="100">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>🔍 Описание неисправности *</label>
+                    <textarea id="problemDescription" required rows="4" placeholder="Опишите проблему подробно..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>📸 Фотографии устройства</label>
+                    <input type="file" id="photoInput" accept="image/*" multiple onchange="handlePhotoUpload(this)" style="display: none;">
+                    <button type="button" class="btn btn-primary" onclick="document.getElementById('photoInput').click()">
+                        ➕ Добавить фото
+                    </button>
+                    <div class="photo-container" id="photoPreview"></div>
+                </div>
+
+                <input type="hidden" id="editOrderId" value="">
+                <button type="submit" class="btn btn-success" style="width: 100%; margin-top: 20px;">
+                    ✅ Сохранить заказ
+                </button>
+            </form>
+        </div>
+
+        <!-- Список заказов -->
+        <div id="orders-list" class="tab-content">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="🔍 Поиск по клиенту, телефону или типу техники..." oninput="renderOrders()">
+                <select id="statusFilter" onchange="renderOrders()">
+                    <option value="all">Все статусы</option>
+                    <option value="pending">Ожидает</option>
+                    <option value="progress">В работе</option>
+                    <option value="completed">Завершен</option>
+                </select>
+                <select id="masterFilter" onchange="renderOrders()">
+                    <option value="all">Все мастера</option>
+                </select>
+            </div>
+            <div class="orders-list" id="ordersContainer"></div>
+        </div>
+
+        <!-- Управление мастерами -->
+        <div id="masters" class="tab-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2>👨‍🔧 Список мастеров</h2>
+                <button class="btn btn-primary" onclick="showAddMasterForm()">➕ Добавить мастера</button>
+            </div>
+            <div class="masters-list" id="mastersContainer"></div>
+        </div>
+
+        <!-- Отчет по зарплате -->
+        <div id="salary" class="tab-content">
+            <h2>💰 Отчет по зарплате мастеров</h2>
+            
+            <div class="salary-summary">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h4>Всего заказов</h4>
+                        <div style="font-size: 2em; font-weight: bold;" id="totalOrders">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Общая выручка</h4>
+                        <div style="font-size: 2em; font-weight: bold;" id="totalRevenue">0 ₽</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Выплачено мастерам</h4>
+                        <div style="font-size: 2em; font-weight: bold;" id="totalPaid">0 ₽</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 20px; margin: 20px 0; flex-wrap: wrap; align-items: end;">
+                <div class="form-group" style="margin: 0;">
+                    <label>📅 Период с</label>
+                    <input type="date" id="dateFrom" onchange="generateSalaryReport()">
+                </div>
+                <div class="form-group" style="margin: 0;">
+                    <label>📅 Период по</label>
+                    <input type="date" id="dateTo" onchange="generateSalaryReport()">
+                </div>
+                <div class="form-group" style="margin: 0;">
+                    <label>👨‍🔧 Мастер</label>
+                    <select id="salaryMasterFilter" onchange="generateSalaryReport()">
+                        <option value="all">Все мастера</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="salaryReport"></div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для просмотра фото -->
+    <div id="photoModal" class="modal" onclick="closePhotoModal()">
+        <div class="modal-content" style="text-align: center; background: transparent; padding: 0;">
+            <img id="modalImage" style="max-width: 100%; max-height: 80vh; border-radius: 10px;" alt="Просмотр фото">
+        </div>
+    </div>
+
+    <!-- Модальное окно для добавления/редактирования мастера -->
+    <div id="masterModal" class="modal">
+        <div class="modal-content">
+            <h2 id="masterModalTitle">Добавить мастера</h2>
+            <form id="masterForm" onsubmit="saveMaster(event)">
+                <input type="hidden" id="masterId">
+                <div class="form-group">
+                    <label>👤 ФИО мастера *</label>
+                    <input type="text" id="masterName" required placeholder="Иванов Петр Сергеевич">
+                </div>
+                <div class="form-group">
+                    <label>📱 Телефон *</label>
+                    <input type="tel" id="masterPhone" required placeholder="+7 (999) 123-45-67">
+                </div>
+                <div class="form-group">
+                    <label>🎯 Специализация</label>
+                    <input type="text" id="masterSpecialization" placeholder="Например: Холодильники, стиральные машины">
+                </div>
+                <div class="form-group">
+                    <label>💼 Процент от заказа (%) *</label>
+                    <input type="number" id="masterPercentage" required value="40" min="0" max="100" step="1">
+                </div>
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button type="button" class="btn btn-warning" onclick="closeMasterModal()">Отмена</button>
+                    <button type="submit" class="btn btn-success">💾 Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Хранилище данных
+        let orders = JSON.parse(localStorage.getItem('repairOrders')) || [];
+        let masters = JSON.parse(localStorage.getItem('repairMasters')) || [];
+        let currentPhotos = [];
+        let nextOrderId = parseInt(localStorage.getItem('nextOrderId')) || 1000;
+
+        // Инициализация
+        function init() {
+            if (masters.length === 0) {
+                masters = [
+                    {
+                        id: 1,
+                        name: 'Иванов Петр Сергеевич',
+                        phone: '+7 (999) 111-22-33',
+                        specialization: 'Холодильники, кондиционеры',
+                        percentage: 40
+                    },
+                    {
+                        id: 2,
+                        name: 'Сидоров Алексей Иванович',
+                        phone: '+7 (999) 444-55-66',
+                        specialization: 'Стиральные машины',
+                        percentage: 45
+                    }
+                ];
+                saveMasters();
+            }
+
+            if (orders.length === 0) {
+                orders = [
+                    {
+                        id: 1001,
+                        clientName: 'Иванов Иван',
+                        clientPhone: '+7 (999) 111-22-33',
+                        deviceType: 'Холодильник',
+                        deviceBrand: 'LG',
+                        deviceModel: 'GA-B499',
+                        serialNumber: 'SN-001',
+                        problemDescription: 'Не охлаждает, шумит компрессор',
+                        photos: [],
+                        status: 'completed',
+                        assignedMaster: 1,
+                        repairCost: 5000,
+                        dateCreated: '2024-01-15T10:00:00',
+                        dateCompleted: '2024-01-17T15:00:00'
+                    }
+                ];
+                nextOrderId = 1002;
+                saveOrders();
+            }
+
+            updateMasterSelects();
+            renderMasters();
+        }
+
+        function saveOrders() {
+            localStorage.setItem('repairOrders', JSON.stringify(orders));
+            localStorage.setItem('nextOrderId', nextOrderId);
+        }
+
+        function saveMasters() {
+            localStorage.setItem('repairMasters', JSON.stringify(masters));
+        }
+
+        // Переключение вкладок
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            const tabButton = Array.from(document.querySelectorAll('.tab')).find(
+                btn => btn.textContent.includes(getTabEmoji(tabId))
+            );
+            if (tabButton) tabButton.classList.add('active');
+            
+            document.getElementById(tabId).classList.add('active');
+            
+            if (tabId === 'orders-list') renderOrders();
+            if (tabId === 'masters') renderMasters();
+            if (tabId === 'salary') {
+                updateSalaryMasterFilter();
+                generateSalaryReport();
+            }
+            if (tabId === 'new-order') updateMasterSelects();
+        }
+
+        function getTabEmoji(tabId) {
+            const map = {
+                'new-order': '📝',
+                'orders-list': '📋',
+                'masters': '👨‍🔧',
+                'salary': '💰'
+            };
+            return map[tabId] || '';
+        }
+
+        // Обновление списков мастеров в формах
+        function updateMasterSelects() {
+            const selects = ['assignedMaster', 'masterFilter', 'salaryMasterFilter'];
+            selects.forEach(selectId => {
+                const select = document.getElementById(selectId);
+                if (!select) return;
+                
+                const currentValue = select.value;
+                select.innerHTML = '<option value="all">Все мастера</option>';
+                masters.forEach(master => {
+                    select.innerHTML += `<option value="${master.id}">${master.name}</option>`;
+                });
+                if (currentValue) select.value = currentValue;
+            });
+        }
+
+        function updateSalaryMasterFilter() {
+            const select = document.getElementById('salaryMasterFilter');
+            select.innerHTML = '<option value="all">Все мастера</option>';
+            masters.forEach(master => {
+                select.innerHTML += `<option value="${master.id}">${master.name}</option>`;
+            });
+        }
+
+        // Обработка загрузки фото
+        function handlePhotoUpload(input) {
+            const files = Array.from(input.files);
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentPhotos.push(e.target.result);
+                    renderPhotoPreviews();
+                };
+                reader.readAsDataURL(file);
+            });
+            input.value = '';
+        }
+
+        function renderPhotoPreviews() {
+            const container = document.getElementById('photoPreview');
+            container.innerHTML = currentPhotos.map((photo, index) => `
+                <div class="photo-preview">
+                    <img src="${photo}" alt="Фото ${index + 1}">
+                    <button class="remove-photo" onclick="removePhoto(${index})">×</button>
+                </div>
+            `).join('');
+        }
+
+        function removePhoto(index) {
+            currentPhotos.splice(index, 1);
+            renderPhotoPreviews();
+        }
+
+        // Отправка формы заказа
+        function submitOrder(event) {
+            event.preventDefault();
+            
+            const orderData = {
+                clientName: document.getElementById('clientName').value,
+                clientPhone: document.getElementById('clientPhone').value,
+                deviceType: document.getElementById('deviceType').value,
+                deviceBrand: document.getElementById('deviceBrand').value,
+                deviceModel: document.getElementById('deviceModel').value,
+                serialNumber: document.getElementById('serialNumber').value,
+                problemDescription: document.getElementById('problemDescription').value,
+                assignedMaster: parseInt(document.getElementById('assignedMaster').value),
+                repairCost: parseInt(document.getElementById('repairCost').value) || 0,
+                photos: [...currentPhotos],
+                status: 'pending',
+                dateCreated: new Date().toISOString()
+            };
+
+            const editId = document.getElementById('editOrderId').value;
+            
+            if (editId) {
+                const index = orders.findIndex(o => o.id === parseInt(editId));
+                if (index !== -1) {
+                    orders[index] = { ...orders[index], ...orderData, id: parseInt(editId) };
+                    if (orders[index].status === 'completed') {
+                        orders[index].dateCompleted = new Date().toISOString();
+                    }
+                }
+                document.getElementById('editOrderId').value = '';
+            } else {
+                orderData.id = nextOrderId++;
+                orders.unshift(orderData);
+            }
+
+            saveOrders();
+            resetForm();
+            updateMasterSelects();
+            alert(editId ? '✅ Заказ обновлен!' : '✅ Заказ создан!');
+            switchTab('orders-list');
+            renderOrders();
+        }
+
+        function resetForm() {
+            document.getElementById('orderForm').reset();
+            currentPhotos = [];
+            renderPhotoPreviews();
+            document.getElementById('editOrderId').value = '';
+        }
+
+        // Редактирование заказа
+        function editOrder(orderId) {
+            const order = orders.find(o => o.id === orderId);
+            if (!order) return;
+
+            document.getElementById('clientName').value = order.clientName;
+            document.getElementById('clientPhone').value = order.clientPhone;
+            document.getElementById('deviceType').value = order.deviceType;
+            document.getElementById('deviceBrand').value = order.deviceBrand || '';
+            document.getElementById('deviceModel').value = order.deviceModel || '';
+            document.getElementById('serialNumber').value = order.serialNumber || '';
+            document.getElementById('problemDescription').value = order.problemDescription;
+            document.getElementById('assignedMaster').value = order.assignedMaster;
+            document.getElementById('repairCost').value = order.repairCost || 0;
+            document.getElementById('editOrderId').value = orderId;
+            
+            currentPhotos = [...order.photos];
+            renderPhotoPreviews();
+            
+            switchTab('new-order');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Удаление заказа
+        function deleteOrder(orderId) {
+            if (confirm('Вы уверены, что хотите удалить этот заказ?')) {
+                orders = orders.filter(o => o.id !== orderId);
+                saveOrders();
+                renderOrders();
+            }
+        }
+
+        // Изменение статуса
+        function changeStatus(orderId, newStatus) {
+            const order = orders.find(o => o.id === orderId);
+            if (order) {
+                order.status = newStatus;
+                if (newStatus === 'completed') {
+                    order.dateCompleted = new Date().toISOString();
+                }
+                saveOrders();
+                renderOrders();
+            }
+        }
+
+        // Просмотр фото
+        function viewPhoto(photoSrc) {
+            document.getElementById('modalImage').src = photoSrc;
+            document.getElementById('photoModal').classList.add('active');
+        }
+
+        function closePhotoModal() {
+            document.getElementById('photoModal').classList.remove('active');
+        }
+
+        // Получение статуса для отображения
+        function getStatusBadge(status) {
+            const statuses = {
+                'pending': '<span class="status-badge status-pending">⏳ Ожидает</span>',
+                'progress': '<span class="status-badge status-progress">🔧 В работе</span>',
+                'completed': '<span class="status-badge status-completed">✅ Завершен</span>'
+            };
+            return statuses[status] || status;
+        }
+
+        function getMasterName(masterId) {
+            const master = masters.find(m => m.id === masterId);
+            return master ? master.name : 'Не назначен';
+        }
+
+        // Отображение списка заказов
+        function renderOrders() {
+            const searchTerm = document.getElementById('searchInput')?.value.toLowerCase() || '';
+            const statusFilter = document.getElementById('statusFilter')?.value || 'all';
+            const masterFilter = document.getElementById('masterFilter')?.value || 'all';
+            
+            let filteredOrders = orders.filter(order => {
+                const matchesSearch = 
+                    order.clientName.toLowerCase().includes(searchTerm) ||
+                    order.clientPhone.includes(searchTerm) ||
+                    order.deviceType.toLowerCase().includes(searchTerm) ||
+                    (order.deviceBrand && order.deviceBrand.toLowerCase().includes(searchTerm));
+                
+                const matchesStatus = statusFilter === 'all' || order.status === statusFilter;
+                const matchesMaster = masterFilter === 'all' || order.assignedMaster === parseInt(masterFilter);
+                
+                return matchesSearch && matchesStatus && matchesMaster;
+            });
+
+            const container = document.getElementById('ordersContainer');
+            
+            if (filteredOrders.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #6c757d; padding: 40px;">Нет заказов</p>';
+                return;
+            }
+
+            container.innerHTML = filteredOrders.map(order => `
+                <div class="order-card">
+                    <div class="order-header">
+                        <div class="order-number">📋 Заказ #${order.id}</div>
+                        ${getStatusBadge(order.status)}
+                    </div>
+                    <div class="order-details">
+                        <div><strong>Клиент:</strong> ${order.clientName}</div>
+                        <div><strong>Телефон:</strong> ${order.clientPhone}</div>
+                        <div><strong>Техника:</strong> ${order.deviceType} ${order.deviceBrand || ''} ${order.deviceModel || ''}</div>
+                        <div><strong>Мастер:</strong> 👨‍🔧 ${getMasterName(order.assignedMaster)}</div>
+                        <div><strong>Стоимость:</strong> ${order.repairCost ? order.repairCost + ' ₽' : 'Не указана'}</div>
+                        <div><strong>Дата:</strong> ${new Date(order.dateCreated).toLocaleDateString('ru-RU')}</div>
+                    </div>
+                    <div><strong>Проблема:</strong> ${order.problemDescription}</div>
+                    ${order.photos.length > 0 ? `
+                        <div class="order-photos">
+                            ${order.photos.map(photo => `
+                                <img src="${photo}" alt="Фото" onclick="viewPhoto('${photo}')">
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                    <div class="order-actions">
+                        <button class="btn btn-warning" onclick="editOrder(${order.id})">✏️ Редактировать</button>
+                        <select onchange="changeStatus(${order.id}, this.value)" style="padding: 8px; border-radius: 5px;">
+                            <option value="pending" ${order.status === 'pending' ? 'selected' : ''}>Ожидает</option>
+                            <option value="progress" ${order.status === 'progress' ? 'selected' : ''}>В работе</option>
+                            <option value="completed" ${order.status === 'completed' ? 'selected' : ''}>Завершен</option>
+                        </select>
+                        <button class="btn btn-danger" onclick="deleteOrder(${order.id})">🗑️ Удалить</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Работа с мастерами
+        function showAddMasterForm() {
+            document.getElementById('masterModalTitle').textContent = 'Добавить мастера';
+            document.getElementById('masterForm').reset();
+            document.getElementById('masterId').value = '';
+            document.getElementById('masterModal').classList.add('active');
+        }
+
+        function editMaster(masterId) {
+            const master = masters.find(m => m.id === masterId);
+            if (!master) return;
+
+            document.getElementById('masterModalTitle').textContent = 'Редактировать мастера';
+            document.getElementById('masterId').value = master.id;
+            document.getElementById('masterName').value = master.name;
+            document.getElementById('masterPhone').value = master.phone;
+            document.getElementById('masterSpecialization').value = master.specialization || '';
+            document.getElementById('masterPercentage').value = master.percentage;
+            document.getElementById('masterModal').classList.add('active');
+        }
+
+        function closeMasterModal() {
+            document.getElementById('masterModal').classList.remove('active');
+        }
+
+        function saveMaster(event) {
+            event.preventDefault();
+            
+            const masterData = {
+                id: document.getElementById('masterId').value ? parseInt(document.getElementById('masterId').value) : Date.now(),
+                name: document.getElementById('masterName').value,
+                phone: document.getElementById('masterPhone').value,
+                specialization: document.getElementById('masterSpecialization').value,
+                percentage: parseInt(document.getElementById('masterPercentage').value)
+            };
+
+            const existingIndex = masters.findIndex(m => m.id === masterData.id);
+            if (existingIndex !== -1) {
+                masters[existingIndex] = masterData;
+            } else {
+                masters.push(masterData);
+            }
+
+            saveMasters();
+            updateMasterSelects();
+            renderMasters();
+            closeMasterModal();
+            alert('✅ Мастер сохранен!');
+        }
+
+        function deleteMaster(masterId) {
+            if (confirm('Вы уверены, что хотите удалить этого мастера? Все связанные заказы останутся, но будут без мастера.')) {
+                masters = masters.filter(m => m.id !== masterId);
+                saveMasters();
+                updateMasterSelects();
+                renderMasters();
+            }
+        }
+
+        function renderMasters() {
+            const container = document.getElementById('mastersContainer');
+            
+            if (masters.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #6c757d; padding: 40px;">Нет мастеров</p>';
+                return;
+            }
+
+            container.innerHTML = masters.map(master => {
+                const completedOrders = orders.filter(o => o.assignedMaster === master.id && o.status === 'completed');
+                const totalEarnings = completedOrders.reduce((sum, order) => {
+                    return sum + (order.repairCost * master.percentage / 100);
+                }, 0);
+
+                return `
+                    <div class="master-card">
+                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                            <div>
+                                <h3>👨‍🔧 ${master.name}</h3>
+                                <p>📱 ${master.phone}</p>
+                                <p>🎯 ${master.specialization || 'Специализация не указана'}</p>
+                                <p>💼 Процент: <strong>${master.percentage}%</strong></p>
+                            </div>
+                            <div style="text-align: right;">
+                                <p>✅ Заказов: ${completedOrders.length}</p>
+                                <p>💰 Заработано: ${totalEarnings.toLocaleString()} ₽</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-top: 10px;">
+                            <button class="btn btn-warning" onclick="editMaster(${master.id})">✏️ Редактировать</button>
+                            <button class="btn btn-danger" onclick="deleteMaster(${master.id})">🗑️ Удалить</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Отчет по зарплате
+        function generateSalaryReport() {
+            const dateFrom = document.getElementById('dateFrom').value;
+            const dateTo = document.getElementById('dateTo').value;
+            const masterFilter = document.getElementById('salaryMasterFilter').value;
+
+            let filteredOrders = orders.filter(order => order.status === 'completed');
+
+            if (dateFrom) {
+                filteredOrders = filteredOrders.filter(order => new Date(order.dateCompleted) >= new Date(dateFrom));
+            }
+            if (dateTo) {
+                const nextDay = new Date(dateTo);
+                nextDay.setDate(nextDay.getDate() + 1);
+                filteredOrders = filteredOrders.filter(order => new Date(order.dateCompleted) < nextDay);
+            }
+
+            if (masterFilter !== 'all') {
+                filteredOrders = filteredOrders.filter(order => order.assignedMaster === parseInt(masterFilter));
+            }
+
+            // Статистика
+            const totalOrders = filteredOrders.length;
+            const totalRevenue = filteredOrders.reduce((sum, order) => sum + (order.repairCost || 0), 0);
+
+            // По мастерам
+            const masterStats = {};
+            masters.forEach(master => {
+                const masterOrders = filteredOrders.filter(o => o.assignedMaster === master.id);
+                if (masterOrders.length > 0) {
+                    const masterRevenue = masterOrders.reduce((sum, order) => sum + (order.repairCost || 0), 0);
+                    const masterSalary = masterOrders.reduce((sum, order) => {
+                        return sum + ((order.repairCost || 0) * master.percentage / 100);
+                    }, 0);
+                    masterStats[master.id] = {
+                        name: master.name,
+                        percentage: master.percentage,
+                        orders: masterOrders.length,
+                        revenue: masterRevenue,
+                        salary: masterSalary
+                    };
+                }
+            });
+
+            const totalPaid = Object.values(masterStats).reduce((sum, stat) => sum + stat.salary, 0);
+
+            // Обновление сводки
+            document.getElementById('totalOrders').textContent = totalOrders;
+            document.getElementById('totalRevenue').textContent = totalRevenue.toLocaleString() + ' ₽';
+            document.getElementById('totalPaid').textContent = totalPaid.toLocaleString() + ' ₽';
+
+            // Детальный отчет
+            const reportContainer = document.getElementById('salaryReport');
+            if (Object.keys(masterStats).length === 0) {
+                reportContainer.innerHTML = '<p style="text-align: center; color: #6c757d; padding: 40px;">Нет данных за выбранный период</p>';
+                return;
+            }
+
+            reportContainer.innerHTML = Object.values(masterStats).map(stat => `
+                <div class="salary-report">
+                    <h3>👨‍🔧 ${stat.name}</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-top: 10px;">
+                        <div>
+                            <strong>Выполнено заказов:</strong> ${stat.orders}
+                        </div>
+                        <div>
+                            <strong>Общая стоимость:</strong> ${stat.revenue.toLocaleString()} ₽
+                        </div>
+                        <div>
+                            <strong>Процент:</strong> ${stat.percentage}%
+                        </div>
+                        <div style="font-size: 1.2em; color: #27ae60;">
+                            <strong>💰 К выплате:</strong> ${stat.salary.toLocaleString()} ₽
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Инициализация при загрузке
+        init();
+        renderOrders();
+
+        // Закрытие модальных окон
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closePhotoModal();
+                closeMasterModal();
+            }
+        });
+
+        document.getElementById('masterModal').addEventListener('click', function(e) {
+            if (e.target === this) closeMasterModal();
+        });
+    </script>
+</body>
+</html>
